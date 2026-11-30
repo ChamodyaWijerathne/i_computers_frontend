@@ -10,11 +10,11 @@ export default function DeleteModel(props){
 
     return(
         <div> 
-            <CiTrash onClick={() => {setIsVisible(true)}} className="text-red-600 hover:text-red-800 text-xl transition-colors cursor-pointer"/>
+            <CiTrash onClick={() => {setIsVisible(true)}} className="text-red-400 hover:text-red-300 text-xl transition-colors cursor-pointer"/>
             {
                 isVisible && (
                     <div className="fixed z-100 bg-black/50 w-screen h-screen top-0 left-0 flex justify-center items-center">
-                        <div className="w-[400px] h-[200px] bg-white relative rounded-2xl ">
+                        <div className="w-[400px] h-[200px] bg-secondary border border-white/10 text-slate-100 relative rounded-2xl ">
                             {/* <button onClick={()=>{setIsVisible(false)}} className="w-[40px] h-[40px]  text-red-600 absolute right-0 text-sm font-bold hover:bg-rose-600 hover:text-white cursor-pointer">X</button> */}
                             <h2 className="text-center text-lg font-semibold mt-10">Are you sure you want to delete the product with product ID: {product.productId} ?</h2>
                             <div className="absolute bottom-5 left-0 w-full flex justify-center">
@@ -42,7 +42,7 @@ export default function DeleteModel(props){
                                         )
                                     }
                                 }>Delete</button>
-                                <button onClick={()=>{setIsVisible(false)}} className="text-gray-600 hover:text-gray-800 px-4 py-2 rounded-md ml-4 bg-green-100">Cancel</button>
+                                <button onClick={()=>{setIsVisible(false)}} className="text-slate-200 hover:text-white px-4 py-2 rounded-md ml-4 bg-slate-700 hover:bg-slate-600">Cancel</button>
                             </div>
 
                         </div>

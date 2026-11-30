@@ -13,6 +13,7 @@ import {
 	BiSupport,
 	BiPackage,
 } from "react-icons/bi";
+import RatingBadge from "../components/ratingBadge";
 
 function ProductSkeleton() {
 	return (
@@ -93,6 +94,7 @@ function ProductSlideCard({ product }) {
 				<h3 className="text-secondary font-bold text-base leading-6 line-clamp-2 min-h-12">
 					{product?.name || "Product Name"}
 				</h3>
+				<RatingBadge product={product} />
 
 				<div className="mt-4">
 					<PriceBlock
@@ -207,7 +209,8 @@ export default function LandingPage() {
 		axios
 			.get(import.meta.env.VITE_API_URL + "/products/")
 			.then((response) => {
-				setProducts(Array.isArray(response.data) ? response.data : []);
+				const baseProducts = Array.isArray(response.data) ? response.data : [];
+				setProducts(baseProducts);
 				setLoading(false);
 			})
 			.catch(() => {
@@ -463,3 +466,5 @@ export default function LandingPage() {
 		</div>
 	);
 }
+
+//commit 3

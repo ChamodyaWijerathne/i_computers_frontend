@@ -46,7 +46,7 @@ export default function AdminOrdersPage(){
           <h2 className="text-3xl font-bold tracking-wide drop-shadow-md">
             Orders
           </h2>
-          <div className="text-sm font-semibold text-secondary bg-white/90 px-4 py-2 rounded-full border border-white/40 shadow-sm">
+          <div className="text-sm font-semibold text-white bg-white/10 px-4 py-2 rounded-full border border-white/15 shadow-sm">
             Total: {loading ? "..." : orders.length}
           </div>
         </div>
@@ -57,72 +57,72 @@ export default function AdminOrdersPage(){
           <div className="overflow-auto shadow-xl flex-1 min-h-0">
           {loading? <div className="w-full h-full flex flex-col  justify-center items-center">
             <LoadingAnimation/>
-            <h1 className=" text-xl mt-5 font-semibold text-secondary">Loading Orders...</h1>
+            <h1 className=" text-xl mt-5 font-semibold text-slate-200">Loading Orders...</h1>
           </div>
-          :<table className="w-full bg-white min-w-[1100px] relative table-fixed ">
+          :<table className="w-full bg-secondary min-w-[1100px] relative table-fixed ">
 
           <thead>
-            <tr className="bg-white border-b-2 border-accent sticky top-0 z-10">
-              <th className="sticky top-0 z-10 px-5 py-3 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-gradient-to-r from-accent/10 to-primary/30 w-[10%]">
+            <tr className="bg-secondary border-b-2 border-accent/50 sticky top-0 z-10">
+              <th className="sticky top-0 z-10 px-5 py-3 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[10%]">
                 Order ID
               </th>
-              <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-gradient-to-r from-accent/10 to-primary/30 w-[15%]">
+              <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[15%]">
                 Customer
               </th>
-              <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-gradient-to-r from-accent/10 to-primary/30 w-[15%]">
+              <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[15%]">
                 Email
               </th>
-              <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-gradient-to-r from-accent/10 to-primary/30 w-[8%]">
+              <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[8%]">
                 Date
               </th>
-              <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-gradient-to-r from-accent/10 to-primary/30 w-[10%] align-middle">
+              <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[10%] align-middle">
                 Total
               </th>
               
-              <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-gradient-to-r from-accent/10 to-primary/30 w-[9%]">
+              <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[9%]">
                 Status
               </th>
-              <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-gradient-to-r from-accent/10 to-primary/30 w-[8%]">
+              <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[8%]">
                 Actions
               </th>
               
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-gray-200">
+          <tbody className="divide-y divide-white/10">
             {orders.map((order, index) => {
               return (
                 <tr
                   key={order.orderId}
-                  className="odd:bg-accent/30 hover:bg-primary/90 transition-colors duration-200"
+                  className="odd:bg-white/5 hover:bg-white/10 transition-colors duration-200"
                 >
                   <td className="px-6 py-4">
-                    <span className=" text-[11px] font-mono font-medium text-secondary bg-accent/10 px-3 py-1 rounded-full break-words">
+                    <span className=" text-[11px] font-mono font-medium text-cyan-100 bg-accent/20 px-3 py-1 rounded-full break-words">
                       {order.orderId}
                     </span>
                   </td>
                   <td className="px-6 py-4">
-                    <span className="text-[13px] font-semibold text-secondary break-words">
+                    <span className="text-[13px] font-semibold text-slate-100 break-words">
                       {`${formatName(order.firstName)} ${formatName(order.lastName)}`.trim()}
                     </span>
                   </td>
                   <td className="px-6 py-4">
-                    <span className="text-[13px] text-secondary break-words">
+                    <span className="text-[13px] text-slate-200 break-words">
                       {order.email}
                     </span>
                   </td>
                   <td className="px-6 py-4">
-                    <span className="text-[13px] font-medium text-secondary  break-words">
+                    <span className="text-[13px] font-medium text-slate-200  break-words">
                       {new Date(order.date).toLocaleString()}
                     </span>
                   </td>
                   <td className="px-6 py-4">
-                    <span className="text-[13px] text-secondary break-words">
+                    <span className="text-[13px] text-slate-200 break-words">
                       {getFormatPrice(order.total)}
                     </span>
                   </td>
                   <td className="px-6 py-4">
-                    <span className="text-[13px] text-secondary break-words">
+                    <span className="text-[13px] text-slate-200 break-words">
                       {order.status}
                     </span>
                     </td>
@@ -137,9 +137,9 @@ export default function AdminOrdersPage(){
           </table>}
         </div>
 
-          <div className="sticky bottom-0 z-20 flex items-center justify-center gap-4 py-4 bg-primary/95 border-t border-accent/20">
+          <div className="sticky bottom-0 z-20 flex items-center justify-center gap-4 py-4 bg-secondary/95 border-t border-white/10">
           <button
-            className="px-4 py-2 rounded bg-secondary text-white disabled:opacity-50"
+            className="px-4 py-2 rounded bg-accent text-white hover:bg-sky-500 disabled:opacity-50"
             disabled={pageNumber <= 1}
             onClick={() => {
               setPageNumber((prev) => prev - 1)
@@ -149,12 +149,12 @@ export default function AdminOrdersPage(){
             Previous
           </button>
 
-          <span className="text-sm font-semibold text-secondary">
+          <span className="text-sm font-semibold text-slate-200">
             Page {pageNumber} / {totalPages || 1}
           </span>
 
           <button
-            className="px-4 py-2 rounded bg-secondary text-white disabled:opacity-50"
+            className="px-4 py-2 rounded bg-accent text-white hover:bg-sky-500 disabled:opacity-50"
             disabled={pageNumber >= totalPages || totalPages === 0}
             onClick={() => {
               setPageNumber((prev) => prev + 1)
