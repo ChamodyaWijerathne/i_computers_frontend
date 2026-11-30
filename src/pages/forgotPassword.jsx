@@ -50,29 +50,30 @@ export default function ForgotPasswordPage() {
     }
 
     return (
-        <div className="w-full h-full bg-[url('/background.jpg')] bg-cover bg-no-repeat bg-center flex">
-            <div className="w-1/2 h-full hidden lg:flex justify-center items-center flex-col">
+        <div className="relative isolate flex h-full w-full bg-[url('/background.jpg')] bg-cover bg-no-repeat bg-center">
+            <div className="absolute inset-0 bg-secondary/55" />
+            <div className="relative z-10 hidden h-full w-1/2 flex-col items-center justify-center lg:flex">
                 <img src="/logo.png" alt="Logo" className="w-75 h-75 object-cover" />
                 <h1 className="text-4xl font-bold mt-5 text-white">Isuri Computers</h1>
-                <p className="mt-2 text-secondary text-center w-80">
+                <p className="mt-2 w-80 text-center text-white/90">
                     Enter your account email and we will send you a OTP.
                 </p>
             </div>
 
-            <div className="w-full lg:w-[50%] h-full flex justify-center items-center">
+            <div className="relative z-10 flex h-full w-full items-center justify-center lg:w-[50%]">
                 {otpsend ? (
-                    <div className="w-112.5 h-150 backdrop-blur-3xl shadow-2xl rounded-lg flex flex-col justify-center m-2">
+                    <div className="m-2 flex h-150 w-112.5 flex-col justify-center rounded-lg bg-secondary/80 p-4 text-white shadow-2xl backdrop-blur-md">
                         <img src="/logo.png" alt="Logo" className="w-20 h-20 object-cover mx-auto mb-5 lg:hidden" />
                         <h1 className="text-2xl font-semibold text-white text-center lg:hidden">Forgot Password</h1>
-                        <p className="text-secondary px-5 mt-3 text-center">
+                        <p className="mt-3 px-5 text-center text-white/90">
                             OTP has been sent to your email.
                         </p>
                     </div>
                 ) : (
-                    <div className="w-112.5 h-150 backdrop-blur-3xl shadow-2xl rounded-lg flex flex-col justify-center m-2">
+                    <div className="m-2 flex h-150 w-112.5 flex-col justify-center rounded-lg bg-secondary/80 p-4 text-white shadow-2xl backdrop-blur-md">
                         <img src="/logo.png" alt="Logo" className="w-20 h-20 object-cover mx-auto mb-5 lg:hidden" />
                         <h1 className="text-2xl font-semibold text-white text-center lg:hidden">Forgot Password</h1>
-                        <p className="text-secondary px-5 mt-3 text-center">
+                        <p className="mt-3 px-5 text-center text-white/90">
                             Provide the email associated with your account.
                         </p>
 
@@ -83,7 +84,7 @@ export default function ForgotPasswordPage() {
                         onChange={(e) => {
                             setEmail(e.target.value);
                         }}
-                        className="m-5 p-3 w-[90%] h-12.5 rounded-lg border-2 border-secondary outline-none"
+                        className="m-5 h-12.5 w-[90%] rounded-lg border-2 border-secondary bg-[#F1F8FC] p-3 text-secondary caret-secondary outline-none placeholder:text-slate-500 focus:border-accent focus:ring-2 focus:ring-accent/30"
                     />
 
                     <button
@@ -93,14 +94,14 @@ export default function ForgotPasswordPage() {
                         Send OTP
                     </button>
 
-                    <p className="w-full text-right pr-5 text-secondary">
-                        Remember your password? <Link to="/login" className="text-accent">Back to Login</Link>
+                    <p className="w-full pr-5 text-right text-white/90">
+                        Remember your password? <Link to="/login" className="font-semibold text-accent hover:text-white">Back to Login</Link>
                     </p>
                     </div>
                 )}
                 {
                     otpsend && (
-                        <div className="w-112.5 h-150 backdrop-blur-3xl shadow-2xl rounded-lg flex flex-col justify-center m-2">
+                        <div className="m-2 flex h-150 w-112.5 flex-col justify-center rounded-lg bg-secondary/80 p-4 text-white shadow-2xl backdrop-blur-md">
                             <input
                                 type="text"
                                 value={otp}
@@ -108,7 +109,7 @@ export default function ForgotPasswordPage() {
                                 onChange={(e) => {
                                     setOTP(e.target.value);
                                 }}
-                                className="m-5 p-3 w-[90%] h-12.5 rounded-lg border-2 border-secondary outline-none"
+                                className="m-5 h-12.5 w-[90%] rounded-lg border-2 border-secondary bg-[#F1F8FC] p-3 text-secondary caret-secondary outline-none placeholder:text-slate-500 focus:border-accent focus:ring-2 focus:ring-accent/30"
                             />  
                             <input
                                 type="password"
@@ -117,7 +118,7 @@ export default function ForgotPasswordPage() {
                                 onChange={(e) => {
                                     setNewPassword(e.target.value);
                                 }}
-                                className="m-5 p-3 w-[90%] h-12.5 rounded-lg border-2 border-secondary outline-none"
+                                className="m-5 h-12.5 w-[90%] rounded-lg border-2 border-secondary bg-[#F1F8FC] p-3 text-secondary caret-secondary outline-none placeholder:text-slate-500 focus:border-accent focus:ring-2 focus:ring-accent/30"
                             />
                             <input
                                 type="password"
@@ -126,7 +127,7 @@ export default function ForgotPasswordPage() {
                                 onChange={(e) => {
                                     setConfirmPassword(e.target.value);
                                 }}
-                                className="m-5 p-3 w-[90%] h-12.5 rounded-lg border-2 border-secondary outline-none"
+                                className="m-5 h-12.5 w-[90%] rounded-lg border-2 border-secondary bg-[#F1F8FC] p-3 text-secondary caret-secondary outline-none placeholder:text-slate-500 focus:border-accent focus:ring-2 focus:ring-accent/30"
                             />
                             <button
                                 onClick={resetPassword}

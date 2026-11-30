@@ -86,29 +86,30 @@ export default function RegisterPage(){
         }
 
     return(
-        <div className="w-full h-full bg-[url('/background.jpg')] bg-cover bg-no-repeat bg-center flex">
+        <div className="relative isolate flex h-full w-full bg-[url('/background.jpg')] bg-cover bg-no-repeat bg-center">
+           <div className="absolute inset-0 bg-secondary/55" />
            
-           <div className="hidden lg:flex w-1/2 h-full flex justify-center items-center flex-col">
+           <div className="relative z-10 hidden h-full w-1/2 flex-col items-center justify-center lg:flex">
                 <img src="/logo.png" alt="Logo" className="w-75 h-75 object-cover"/>
                 {/* // w-75 h-75 can be used as w-[300px] h-[300px] */}
                 <h1 className="text-4xl font-bold mt-5 text-white">Welcome back!</h1>
            </div>
 
-           <div className="w-full h-full flex justify-center items-center lg:w-[50%]">
+           <div className="relative z-10 flex h-full w-full items-center justify-center lg:w-[50%]">
 
-                <div className="w-112.5 h-150 backdrop-blur-3xl shadow-2xl rounded-lg flex flex-col justify-center m-2">
+                <div className="m-2 flex h-150 w-112.5 flex-col justify-center rounded-lg bg-secondary/80 p-4 text-white shadow-2xl backdrop-blur-md">
                     <h1 className="text-2xl font-semibold text-white lg:hidden p-5 mt-5">Isuri Computers</h1>
                     <div className="m-5 w-[90%] flex items-center gap-5">
                         <input value={firstName} onChange={
                             (e)=>{
                                 setFirstName(e.target.value);
                             }
-                        } placeholder="First Name" className="p-3 w-1/2 h-12.5 rounded-lg border-2 border-secondary outline-none"/>
+                        } placeholder="First Name" className="h-12.5 w-1/2 rounded-lg border-2 border-secondary bg-[#F1F8FC] p-3 text-secondary caret-secondary outline-none placeholder:text-slate-500 focus:border-accent focus:ring-2 focus:ring-accent/30"/>
                         <input value={lastName} onChange={
                             (e)=>{
                                 setLastName(e.target.value);
                             }
-                        } placeholder="Last Name" className="p-3 w-1/2 h-12.5 rounded-lg border-2 border-secondary outline-none"/>
+                        } placeholder="Last Name" className="h-12.5 w-1/2 rounded-lg border-2 border-secondary bg-[#F1F8FC] p-3 text-secondary caret-secondary outline-none placeholder:text-slate-500 focus:border-accent focus:ring-2 focus:ring-accent/30"/>
                     </div>
 
                     <input 
@@ -120,7 +121,7 @@ export default function RegisterPage(){
                                 
                             }
                         } 
-                        className="m-5 p-3 w-[90%] h-12.5 rounded-lg border-2 border-secondary outline-none"
+                        className="m-5 h-12.5 w-[90%] rounded-lg border-2 border-secondary bg-[#F1F8FC] p-3 text-secondary caret-secondary outline-none placeholder:text-slate-500 focus:border-accent focus:ring-2 focus:ring-accent/30"
                     />
 
                     <input 
@@ -131,7 +132,7 @@ export default function RegisterPage(){
                                 setPassword(e.target.value)
                             }
                         }
-                        className="m-5 p-3 w-[90%] h-12.5 rounded-lg border-2 border-secondary outline-none"
+                        className="m-5 h-12.5 w-[90%] rounded-lg border-2 border-secondary bg-[#F1F8FC] p-3 text-secondary caret-secondary outline-none placeholder:text-slate-500 focus:border-accent focus:ring-2 focus:ring-accent/30"
                     />
                     <input 
                         type="password" 
@@ -141,16 +142,16 @@ export default function RegisterPage(){
                                 setConfirmPassword(e.target.value)
                             }
                         }
-                        className="m-5 p-3 w-[90%] h-12.5 rounded-lg border-2 border-secondary outline-none"
+                        className="m-5 h-12.5 w-[90%] rounded-lg border-2 border-secondary bg-[#F1F8FC] p-3 text-secondary caret-secondary outline-none placeholder:text-slate-500 focus:border-accent focus:ring-2 focus:ring-accent/30"
                     />
 
                     
 
                     <button onClick={signup} className="m-5 p-3 w-[90%] h-12.5 rounded-lg bg-accent text-white font-bold hover:bg-secondary hover:text-accent transition">Sign Up Now</button>
 
-                    <button onClick={googleLogin} className="m-5 p-3 w-[90%] h-12.5 rounded-lg border border-accent text-white font-bold">Sign Up with Google</button>
+                    <button onClick={googleLogin} className="m-5 h-12.5 w-[90%] rounded-lg border border-accent p-3 font-bold text-white transition hover:bg-white/10">Sign Up with Google</button>
 
-                    <p className="w-full text-right pr-5">Already have an account? <Link to="/login" className="text-accent">Log In</Link></p>
+                    <p className="w-full pr-5 text-right text-white/90">Already have an account? <Link to="/login" className="font-semibold text-accent hover:text-white">Log In</Link></p>
 
 
                 </div>
