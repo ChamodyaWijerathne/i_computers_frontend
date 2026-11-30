@@ -39,9 +39,9 @@ export default function ViewOrderInfoModel(props){
             {
                 isVisible &&(
                     <div className="fixed inset-0 bg-slate-900/60 flex items-center justify-center z-50">
-                        <div className="w-[600px] h-[600px] bg-slate-50 rounded-xl border border-slate-200 shadow-2xl relative">
+                        <div className="w-[600px] h-[600px] bg-secondary rounded-xl border border-white/10 shadow-2xl relative">
                             <button
-                                className="absolute top-[-20px] right-[-20px] w-10 h-10 flex items-center justify-center text-red-500 bg-red-100 text-2xl rounded-full hover:bg-slate-100 hover:text-slate-700"
+                                className="absolute top-[-20px] right-[-20px] w-10 h-10 flex items-center justify-center text-rose-300 bg-slate-800 text-2xl rounded-full hover:bg-slate-700 hover:text-white"
                                 onClick={() => setIsVisible(false)}
                                 aria-label="Close order details"
                             >
@@ -59,7 +59,7 @@ export default function ViewOrderInfoModel(props){
                                 <div className="w-full flex items-center  justify-between"> 
                                     <h1 className="text-md font-semibold text-white px-3 py-1">Total:  {getFormatPrice(order.total)}</h1>
                                     <h2 className="text-sm font-thin text-white px-3 py-1">Status: {order.status}</h2>
-                                    <select className="bg-white/90 border-white/40 border-2 text-slate-700 rounded-3xl mr-2 w-21 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}>
+                                    <select className="bg-[#F1F8FC] border-white/40 border-2 text-secondary rounded-3xl mr-2 w-21 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}>
                                         <option value="pending">Pending</option>
                                         <option value="processing">Processing</option>
                                         <option value="shipped">Shipped</option>
@@ -68,14 +68,14 @@ export default function ViewOrderInfoModel(props){
                                     </select>
                                 </div>
                                 <div className="px-4 top-4 relative">
-                                    <textarea className="w-full h-12 bg-white/90 border-white/40 border-2 text-slate-700 rounded-md p-2 placeholder:text-slate-400" placeholder="Add notes about this order..." value={notes} onChange={(e) => setNotes(e.target.value)}></textarea>
+                                    <textarea className="w-full h-12 bg-[#F1F8FC] border-white/40 border-2 text-secondary rounded-md p-2 placeholder:text-slate-500" placeholder="Add notes about this order..." value={notes} onChange={(e) => setNotes(e.target.value)}></textarea>
                                 </div>
                                 <div className="w-full flex justify-end p-1">
                                     <button onClick={handleChange}
-                                    className="bg-slate-200 text-secondary px-2 py-1 rounded hover:bg-slate-400 text-sm top-42 mr-3 absolute">Save</button>
+                                    className="bg-accent text-white px-2 py-1 rounded hover:bg-sky-500 text-sm top-42 mr-3 absolute">Save</button>
                                 </div>
                             </div>
-                            <div className="w-full h-[400px] p-5 overflow-y-scroll bg-white rounded-b-xl">
+                            <div className="w-full h-[400px] p-5 overflow-y-scroll bg-[#06232d] rounded-b-xl">
                                 {
                                     order.items.map((item, index) => {
                                         const quantity =  item.qty
@@ -85,10 +85,10 @@ export default function ViewOrderInfoModel(props){
                                             <div key={item.productId} className="flex items-center gap-3">
                                                 <img src={item.image} alt={item.name} className="h-[60px] w-[60px] object-cover"/>
                                                 <div className="flex flex-col">
-                                                    <h1 className="text-sm font-semibold text-secondary">{item.name}</h1>
-                                                    <p className="text-sm text-secondary/70 font-semibold">Quantity: {quantity}</p>
+                                                    <h1 className="text-sm font-semibold text-slate-100">{item.name}</h1>
+                                                    <p className="text-sm text-slate-400 font-semibold">Quantity: {quantity}</p>
                                                 </div>
-                                                <span className="text-sm font-semibold text-secondary ml-auto">{getFormatPrice(unitPrice * quantity)}</span>
+                                                <span className="text-sm font-semibold text-slate-100 ml-auto">{getFormatPrice(unitPrice * quantity)}</span>
                                             </div>
                                         )
                                     })

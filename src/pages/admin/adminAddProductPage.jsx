@@ -70,39 +70,39 @@ export default function AdminAddProductPage(){
     }
 
     return(
-        <div className="w-full max-h-full flex flex-wrap items-start overflow-y-scroll hide-scroll-track">
-            <h1 className="w-full text-3xl font-bold mb-4 sticky top-0 bg-primary">Add New Product</h1>
+        <div className="w-full max-h-full flex flex-wrap items-start overflow-y-scroll hide-scroll-track text-white">
+            <h1 className="w-full text-3xl font-bold mb-4 sticky top-0 bg-secondary text-white">Add New Product</h1>
             <div className="w-[50%] h-[120px] flex flex-col">
                 <label className="font-bold m-2">Product ID</label>
-                <input value={productId} onChange={(e)=>{setProductId(e.target.value)}} type="text" placeholder="Ex: ID001" className="border-4 border-accent rounded-[10px] h-[50px] p-2 ml-2 focus:outline-none"/>
+                <input value={productId} onChange={(e)=>{setProductId(e.target.value)}} type="text" placeholder="Ex: ID001" className="border-4 border-accent rounded-[10px] h-[50px] bg-[#F1F8FC] p-2 ml-2 text-secondary placeholder:text-slate-500 focus:outline-none"/>
             </div>
             <div className="w-[50%] h-[120px] flex flex-col">
                 <label className="font-bold m-2">Product Name</label>
-                <input value={name} onChange={(e)=>{setName(e.target.value)}} type="text" placeholder="Ex: Laptop " className="border-4 border-accent rounded-[10px] h-[50px] p-2 ml-2 focus:outline-none"/>
+                <input value={name} onChange={(e)=>{setName(e.target.value)}} type="text" placeholder="Ex: Laptop " className="border-4 border-accent rounded-[10px] h-[50px] bg-[#F1F8FC] p-2 ml-2 text-secondary placeholder:text-slate-500 focus:outline-none"/>
             </div>
             <div className="w-full h-[170px] flex flex-col">
                 <label className="font-bold m-2">Description</label>
-                <textarea value={description} onChange={(e)=>{setDescription(e.target.value)}} type="text" placeholder="Ex: Laptop " className="border-4 border-accent rounded-[10px] h-[100px] p-2 ml-2 focus:outline-none"/>
+                <textarea value={description} onChange={(e)=>{setDescription(e.target.value)}} type="text" placeholder="Ex: Laptop " className="border-4 border-accent rounded-[10px] h-[100px] bg-[#F1F8FC] p-2 ml-2 text-secondary placeholder:text-slate-500 focus:outline-none"/>
             </div>
             <div className="w-full h-[120px] flex flex-col">
                 <label className="font-bold m-2">Product Image</label>
-                <input onChange={(e)=>{setImageFile(e.target.files)}} multiple type="file" className="border-4 border-accent rounded-[10px] h-[50px] p-2 ml-2 focus:outline-none"/>
+                <input onChange={(e)=>{setImageFile(e.target.files)}} multiple type="file" className="border-4 border-accent rounded-[10px] h-[50px] bg-[#F1F8FC] p-2 ml-2 text-secondary focus:outline-none"/>
             </div>  
             <div className="w-full h-[120px] flex flex-col">
                 <label className="font-bold m-2">Alternative Names(Comma Separated)</label>
-                <input value={altNames} onChange={(e)=>{setAltNames(e.target.value)}} type="text" placeholder="Ex: Laptop, Notebook, PC " className="border-4 border-accent rounded-[10px] h-[50px] p-2 ml-2 focus:outline-none"/>
+                <input value={altNames} onChange={(e)=>{setAltNames(e.target.value)}} type="text" placeholder="Ex: Laptop, Notebook, PC " className="border-4 border-accent rounded-[10px] h-[50px] bg-[#F1F8FC] p-2 ml-2 text-secondary placeholder:text-slate-500 focus:outline-none"/>
             </div>
             <div className="w-[50%] h-[120px] flex flex-col">
                 <label className="font-bold m-2">Price</label>
-                <input value={price} onChange={(e)=>{setPrice(e.target.value)}} type="number" placeholder="Ex: 1000" className="border-4 border-accent rounded-[10px] h-[50px] p-2 ml-2 focus:outline-none"/>
+                <input value={price} onChange={(e)=>{setPrice(e.target.value)}} type="number" placeholder="Ex: 1000" className="border-4 border-accent rounded-[10px] h-[50px] bg-[#F1F8FC] p-2 ml-2 text-secondary placeholder:text-slate-500 focus:outline-none"/>
             </div>
             <div className="w-[50%] h-[120px] flex flex-col">
                 <label className="font-bold m-2">Labeled Price</label>
-                <input value={labeledPrice} onChange={(e)=>{setLabeledPrice(e.target.value)}} type="number" placeholder="Ex: $1000" className="border-4 border-accent rounded-[10px] h-[50px] p-2 ml-2 focus:outline-none"/>
+                <input value={labeledPrice} onChange={(e)=>{setLabeledPrice(e.target.value)}} type="number" placeholder="Ex: $1000" className="border-4 border-accent rounded-[10px] h-[50px] bg-[#F1F8FC] p-2 ml-2 text-secondary placeholder:text-slate-500 focus:outline-none"/>
             </div>
             <div className="w-[25%] h-[120px] flex flex-col">
                 <label className="font-bold m-2">Category</label>
-                <select value={category} onChange={(e)=>{setCategory(e.target.value)}} className="border-4 border-accent rounded-[10px] h-[50px] p-2 ml-2 focus:outline-none">
+                <select value={category} onChange={(e)=>{setCategory(e.target.value)}} className="border-4 border-accent rounded-[10px] h-[50px] bg-[#F1F8FC] p-2 ml-2 text-secondary focus:outline-none">
                     <option value="laptops">Laptops</option>
                     <option value="desktops">Desktops</option>
                     <option value="storage">Storage</option>
@@ -113,7 +113,7 @@ export default function AdminAddProductPage(){
             </div>
             <div className="w-[25%] h-[120px] flex flex-col">
                 <label className="font-bold m-2">Brand</label>
-                <select value={brand} onChange={(e)=>{setBrand(e.target.value)}} className="border-4 border-accent rounded-[10px] h-[50px] p-2 ml-2 focus:outline-none">
+                <select value={brand} onChange={(e)=>{setBrand(e.target.value)}} className="border-4 border-accent rounded-[10px] h-[50px] bg-[#F1F8FC] p-2 ml-2 text-secondary focus:outline-none">
                     <option value="Standard">Standard</option>
                     <option value="Dell">Dell</option>
                     <option value="HP">HP</option>
@@ -124,19 +124,19 @@ export default function AdminAddProductPage(){
             </div>
             <div className="w-[25%] h-[120px] flex flex-col">
                 <label className="font-bold m-2">Model</label>
-                <input value={model} onChange={(e)=>{setModel(e.target.value)}} type="text" placeholder="Ex: XPS 13" className="border-4 border-accent rounded-[10px] h-[50px] p-2 ml-2 focus:outline-none"/>
+                <input value={model} onChange={(e)=>{setModel(e.target.value)}} type="text" placeholder="Ex: XPS 13" className="border-4 border-accent rounded-[10px] h-[50px] bg-[#F1F8FC] p-2 ml-2 text-secondary placeholder:text-slate-500 focus:outline-none"/>
             </div>
             <div className="w-[25%] h-[120px] flex flex-col">
                 <label className="font-bold m-2">Visibility</label>
-                <select value={isVisible} onChange={(e)=>{setIsVisible(e.target.value === "true")}} className="border-4 border-accent rounded-[10px] h-[50px] p-2 ml-2 focus:outline-none">
+                <select value={isVisible} onChange={(e)=>{setIsVisible(e.target.value === "true")}} className="border-4 border-accent rounded-[10px] h-[50px] bg-[#F1F8FC] p-2 ml-2 text-secondary focus:outline-none">
                     <option value={true}>Visible</option>
                     <option value={false}>Hidden</option>
                 </select>
             </div>
 
-            <div className="w-full h-[80px] bg-white sticky bottom-0 rounded-b-2xl flex justify-end items-center gap-4">
-                <button onClick={()=>{navigate("/admin/products")}} className="bg-gray-500 text-white font-bold px-6 py-2 rounded-[10px] hover:bg-gray-600">Cancel</button>
-                <button onClick={handleAddProduct} className="bg-green-500 text-white font-bold px-6 py-2 rounded-[10px] hover:bg-green-600">Add Product</button>
+            <div className="w-full h-[80px] bg-secondary border-t border-white/10 sticky bottom-0 rounded-b-2xl flex justify-end items-center gap-4">
+                <button onClick={()=>{navigate("/admin/products")}} className="bg-slate-700 text-white font-bold px-6 py-2 rounded-[10px] hover:bg-slate-600">Cancel</button>
+                <button onClick={handleAddProduct} className="bg-accent text-white font-bold px-6 py-2 rounded-[10px] hover:bg-sky-500">Add Product</button>
                 
 
             </div>

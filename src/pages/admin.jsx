@@ -1,7 +1,10 @@
-import { Route, Routes, Link, useLocation } from "react-router-dom";
+import { Route, Routes, Link, useLocation, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { toast } from "react-hot-toast";
 import { FaRegListAlt } from "react-icons/fa";
 import { MdOutlineInventory2 } from "react-icons/md";
-import { LuUsersRound } from "react-icons/lu";
+import { LuLogOut, LuUsersRound } from "react-icons/lu";
+import { clearAuthSession } from "../utils/auth";
 import AdminProductPage from "./admin/adminProductsPage";
 import AdminAddProductPage from "./admin/adminAddProductPage";
 import AdminUpdateProductPage from "./admin/adminUpdateProduct";
@@ -11,9 +14,34 @@ import AdminUsersPage from "./admin/adminUsersPage";
 
 export default function AdminPage(){
     const { pathname } = useLocation();
+    const navigate = useNavigate();
     const isOrdersActive = pathname === "/admin" || pathname === "/admin/";
     const isProductsActive = pathname.startsWith("/admin/products") || pathname === "/admin/add-product" || pathname === "/admin/update-product";
     const isUsersActive = pathname.startsWith("/admin/users");
+    const handleLogout = async () => {
+        const token = localStorage.getItem("token");
+        let logoutError = null;
+
+        try {
+            if (token) {
+                await axios.post(`${import.meta.env.VITE_API_URL}/users/logout`, {}, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+            }
+        } catch (error) {
+            logoutError = error;
+        } finally {
+            clearAuthSession();
+            navigate("/login", { replace: true });
+        }
+
+        if (logoutError) {
+            toast.error(logoutError?.response?.data?.message || "Could not revoke your session on the server. You were signed out on this device.");
+            return;
+        }
+
+        toast.success("Logout successful");
+    };
     const navLinkClass = (isActive) => `group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors duration-200 ${
         isActive ? "bg-accent text-white shadow-lg shadow-accent/20" : "text-slate-300 hover:bg-white/10 hover:text-white"
     }`;
@@ -74,6 +102,16 @@ export default function AdminPage(){
                     </div>
                     <p className="mt-2 text-xs leading-5 text-slate-400">Manage your store activity from one place.</p>
                 </div>
+                <button
+                    className="mt-3 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-300 transition-colors hover:bg-red-500/10 hover:text-red-300"
+                    onClick={handleLogout}
+                    type="button"
+                >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/5 text-lg">
+                        <LuLogOut />
+                    </span>
+                    <span>Log out</span>
+                </button>
             </aside>
             
             <div className="h-full min-w-0 flex-1 border-8 border-secondary rounded-[20px] bg-secondary p-4">

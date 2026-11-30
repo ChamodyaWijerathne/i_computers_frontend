@@ -63,7 +63,7 @@ export default function AdminUsersPage() {
                 <h2 className="text-3xl font-bold tracking-wide drop-shadow-md">
                     Users
                 </h2>
-                <div className="text-sm font-semibold text-secondary bg-white/90 px-4 py-2 rounded-full border border-white/40 shadow-sm">
+                <div className="text-sm font-semibold text-white bg-white/10 px-4 py-2 rounded-full border border-white/15 shadow-sm">
                     Total: {loading ? "..." : users.length}
                 </div>
             </div>
@@ -74,82 +74,82 @@ export default function AdminUsersPage() {
                 <div className="overflow-auto shadow-xl flex-1 min-h-0">
                     {loading ? <div className="w-full h-full flex flex-col  justify-center items-center">
                         <LoadingAnimation />
-                        <h1 className=" text-xl mt-5 font-semibold text-secondary">Loading Users...</h1>
+                        <h1 className=" text-xl mt-5 font-semibold text-slate-200">Loading Users...</h1>
                     </div>
-                        : <table className="w-full bg-white min-w-275 relative table-fixed ">
+                        : <table className="w-full bg-secondary min-w-275 relative table-fixed ">
 
                             <thead>
-                                <tr className="bg-white border-b-2 border-accent sticky top-0 z-10">
-                                    <th className="sticky top-0 z-10 px-5 py-3 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-linear-to-r from-accent/10 to-primary/30 w-[7%]">
+                                <tr className="bg-secondary border-b-2 border-accent/50 sticky top-0 z-10">
+                                    <th className="sticky top-0 z-10 px-5 py-3 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[7%]">
                                         Profile Image
                                     </th>
-                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-linear-to-r from-accent/10 to-primary/30 w-[20%]">
+                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[20%]">
                                         Email
                                     </th>
-                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-linear-to-r from-accent/10 to-primary/30 w-[10%]">
+                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[10%]">
                                         First Name
                                     </th>
-                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-linear-to-r from-accent/10 to-primary/30 w-[10%]">
+                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[10%]">
                                         Last Name
                                     </th>
-                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-linear-to-r from-accent/10 to-primary/30 w-[6%] align-middle">
+                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[6%] align-middle">
                                         Role
                                     </th>
 
-                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-linear-to-r from-accent/10 to-primary/30 w-[9%]">
+                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[9%]">
                                         Email Verification
                                     </th>
-                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-linear-to-r from-accent/10 to-primary/30 w-[7%]">
+                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[7%]">
                                         Account Status
                                     </th>
-                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-linear-to-r from-accent/10 to-primary/30 w-[8%]">
+                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[8%]">
                                         Block/ Unblock
                                     </th>
-                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-secondary uppercase tracking-wider bg-linear-to-r from-accent/10 to-primary/30 w-[10%]">
+                                    <th className="sticky top-0 z-10 px-6 py-4 text-center text-xs font-semibold text-white uppercase tracking-wider bg-secondary w-[10%]">
                                         Change into
                                     </th>
 
                                 </tr>
                             </thead>
 
-                            <tbody className="divide-y divide-gray-200">
+                            <tbody className="divide-y divide-white/10">
                                 {users.map((user) => {
                                     const isSelf = Boolean(currentUserEmail && currentUserEmail === user.email?.toLowerCase())
 
                                     return (
                                         <tr
                                             key={user.userId}
-                                            className="odd:bg-accent/30 hover:bg-primary/90 transition-colors duration-200"
+                                            className="odd:bg-white/5 hover:bg-white/10 transition-colors duration-200"
                                         >
-                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-gray-900">
+                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-slate-100">
                                                 <img referrerPolicy="no-reference" src={user.image} alt="User Image" className="w-10 h-10 rounded-full object-cover" />
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-gray-900">
+                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-slate-100">
                                                 {user.email}
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-gray-900">
+                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-slate-100">
                                                 {user.firstName}
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-gray-900">
+                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-slate-100">
                                                 {user.lastName}
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-gray-900">
+                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-slate-100">
                                                 {user.role}
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-gray-900">
+                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-slate-100">
                                                 {user.isEmailVerified ? "Verified" : "Not Verified"}
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-gray-900">
+                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-slate-100">
                                                 {user.isBlocked ? "Blocked" : "Active"}
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-gray-900">
+                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-slate-100">
                                                 {/*block user button*/}
                                                 <button
-                                                    className={`px-4 py-2 rounded text-white transition-colors duration-200 w-full items-center justify-center flex ${isSelf
-                                                        ? "bg-gray-400 cursor-not-allowed opacity-60"
+                                                    className={`px-4 py-2 rounded transition-colors duration-200 w-full items-center justify-center flex ${isSelf
+                                                        ? "bg-slate-700 text-slate-400 cursor-not-allowed opacity-60"
                                                         : user.isBlocked
-                                                            ? "bg-green-500 hover:bg-green-600"
-                                                            : "bg-red-500 hover:bg-red-600"
+                                                            ? "bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25"
+                                                            : "bg-rose-500/15 text-rose-300 hover:bg-rose-500/25"
                                                         }`}
                                                     disabled={isSelf}
                                                     onClick={() => {
@@ -181,14 +181,14 @@ export default function AdminUsersPage() {
                                                 </button>
 
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-gray-900">
+                                            <td className="px-6 py-4 whitespace-nowrap text-center text-sm font-medium text-slate-100">
                                                 {/*make admin or customer button*/}
                                                 <button
-                                                    className={`px-4 py-2 rounded text-white transition-colors duration-200 w-full items-center justify-center flex ${isSelf
-                                                        ? "bg-gray-400 cursor-not-allowed opacity-60"
+                                                    className={`px-4 py-2 rounded transition-colors duration-200 w-full items-center justify-center flex ${isSelf
+                                                        ? "bg-slate-700 text-slate-400 cursor-not-allowed opacity-60"
                                                         : user.role === "admin"
-                                                            ? "bg-blue-500 hover:bg-blue-600"
-                                                            : "bg-yellow-500 hover:bg-yellow-600"
+                                                            ? "bg-sky-500/15 text-sky-300 hover:bg-sky-500/25"
+                                                            : "bg-amber-500/15 text-amber-300 hover:bg-amber-500/25"
                                                         }`}
                                                     disabled={isSelf}
                                                  onClick={() => {
@@ -225,9 +225,9 @@ export default function AdminUsersPage() {
                         </table>}
                 </div>
 
-                <div className="sticky bottom-0 z-20 flex items-center justify-center gap-4 py-4 bg-primary/95 border-t border-accent/20">
+                <div className="sticky bottom-0 z-20 flex items-center justify-center gap-4 py-4 bg-secondary/95 border-t border-white/10">
                     <button
-                        className="px-4 py-2 rounded bg-secondary text-white disabled:opacity-50"
+                        className="px-4 py-2 rounded bg-accent text-white hover:bg-sky-500 disabled:opacity-50"
                         disabled={pageNumber <= 1}
                         onClick={() => {
                             setPageNumber((prev) => prev - 1)
@@ -237,12 +237,12 @@ export default function AdminUsersPage() {
                         Previous
                     </button>
 
-                    <span className="text-sm font-semibold text-secondary">
+                    <span className="text-sm font-semibold text-slate-200">
                         Page {pageNumber} / {totalPages || 1}
                     </span>
 
                     <button
-                        className="px-4 py-2 rounded bg-secondary text-white disabled:opacity-50"
+                        className="px-4 py-2 rounded bg-accent text-white hover:bg-sky-500 disabled:opacity-50"
                         disabled={pageNumber >= totalPages || totalPages === 0}
                         onClick={() => {
                             setPageNumber((prev) => prev + 1)
